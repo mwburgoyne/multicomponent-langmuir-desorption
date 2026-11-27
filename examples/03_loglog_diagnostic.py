@@ -13,7 +13,7 @@ behaving as extended Langmuir); an offset intercept suggests wrong G_i.
 
 This script builds a synthetic history from the closed form, adds 2% noise
 to each period's metered volumes, and recovers the exponents from the first 30% of methane recovery.
-Writes figures/loglog_diagnostic.png.
+Saves the figure to figures/loglog_diagnostic.png.
 """
 
 import os

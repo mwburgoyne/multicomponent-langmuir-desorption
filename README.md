@@ -51,19 +51,15 @@ The first two rows give the maximum absolute error in free-gas CO2 fraction. "Fa
 
 ![Seidle example](figures/seidle_binary.png)
 
-## A diagnostic from production data
+## A side note: checking the model against production
 
-Since $RF_i = 1 - u^{e_i}$ for every species, plotting $\ln(1 - Q_i/G_i)$ against $\ln(1 - Q_r/G_r)$ should give straight lines through the origin, with slopes equal to the exponents. Here $Q_i$ is cumulative production of species $i$ and $G_i$ is its gas in place (total gas in place times canister composition). No pressure, isotherm or time enters. A straight line gives the in-situ exponent directly. Curvature means the separation factor is drifting with composition (the coal isn't behaving as extended Langmuir). An offset suggests the $G_i$ are wrong.
-
-![Log-log diagnostic](figures/loglog_diagnostic.png)
-
-Applied to the laboratory core desorption data of Connell et al. (2019), digitised from their figures and not redistributed here, the early slope was 0.36-0.37 in all three experiments, drifting later to 0.26-0.31. Neither extended Langmuir nor ideal adsorbed solution theory (IAST) reproduces that drift. So the plot is most useful exactly where the model is wrong. It also depends on canister composition: in a synthetic test a 10% overstatement of the core CO2 fraction wiped out the forecast improvement from fitting the slopes. I haven't tested it on field data.
+Because $RF_i = 1 - u^{e_i}$ for every species, $\ln(1 - Q_i/G_i)$ plotted against $\ln(1 - Q_r/G_r)$ (cumulative production over gas in place, by species) should give straight lines through the origin with slopes $e_i$ if a coal behaves as extended Langmuir. Curvature would show it doesn't. It depends heavily on canister composition and hasn't been tested on field data. `examples/03_loglog_diagnostic.py` shows it on a synthetic history.
 
 ## Limits
 
 - **Exact for the model, not for coal.** Measured separation factors on real coals can drift with composition and moisture, and Connell et al. (2019) needed a modified extended Langmuir to fit their data. On the Seidle example, swapping extended Langmuir for IAST (Myers and Prausnitz, 1965) on the same pure-component isotherms moves the late-life CO2 fraction by up to 0.15. That's larger than any discretisation error, and it applies equally to every extended-Langmuir tool, stepped or not.
 - **Cleat free-gas storage is neglected.** On the Seidle example, including it at his cleat capacity shifts the CO2 fraction by at most 0.0035.
-- **Equilibrium tank.** In separate single-well compositional checks (code not included here), radial flow stayed within 0.005 of the tank result. Linear flow, with its large depleted zone next to the fracture face, departed by up to 0.08 in CO2 fraction by abandonment. There the fitted diagnostic slope becomes an effective exponent that includes transport.
+- **Equilibrium tank.** In separate single-well compositional checks (code not included here), radial flow stayed within 0.005 of the tank result. Linear flow, with its large depleted zone next to the fracture face, departed by up to 0.08 in CO2 fraction by abandonment.
 - **Depletion only.** Enhanced recovery by injection involves re-adsorption fronts and needs displacement theory or simulation.
 
 ## Prior work
@@ -94,7 +90,7 @@ dv, frac = m.produced_between(400.0, 200.0)   # exact volumes and average compos
 | `multicomponent_langmuir.py` | the method (about 100 lines) |
 | `examples/01_seidle_binary.py` | Seidle example: closed form, pressure-step tables, cascade convergence |
 | `examples/02_four_component.py` | CH4/C2H6/N2/CO2 depletion, recoveries, exact interval compositions |
-| `examples/03_loglog_diagnostic.py` | the production-data diagnostic on a synthetic history |
+| `examples/03_loglog_diagnostic.py` | the log-log side note, on a synthetic history (untested on field data) |
 | `tests/test_closed_form.py` | checks against direct ODE integration, Seidle's numbers and reference invariance (`pytest tests`) |
 | `excel/Multicomponent_Langmuir_Depletion.xlsx` | the closed form in native Excel formulas |
 
