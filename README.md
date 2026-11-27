@@ -92,7 +92,7 @@ dv, frac = m.produced_between(400.0, 200.0)   # exact volumes and average compos
 | `examples/02_four_component.py` | CH4/C2H6/N2/CO2 depletion, recoveries, exact interval compositions |
 | `examples/03_loglog_diagnostic.py` | the log-log side note, on a synthetic history (untested on field data) |
 | `tests/test_closed_form.py` | checks against direct ODE integration, Seidle's numbers and reference invariance (`pytest tests`) |
-| `excel/Multicomponent_Langmuir_Depletion.xlsx` | the closed form in native Excel formulas |
+| `excel/Multicomponent_Langmuir_Depletion.xlsx` | the closed form in an Excel-friendly workbook (plain formulas, no macros or Solver) |
 
 **Excel.** The workbook has a binary sheet (the Seidle example) and a four-component sheet. Edit the yellow cells. A depletion table is generated directly in $u$, so it needs no iteration at all. A "state at target pressure" block solves for $u$ with 12 rows of Newton iteration written as ordinary formulas: no Goal Seek, Solver, VBA or circular references. Adding a component means adding a column. `excel/build_workbook.py` regenerates the workbook. Its results match the Python module to machine precision.
 

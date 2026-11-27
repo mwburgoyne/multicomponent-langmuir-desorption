@@ -1,4 +1,4 @@
-"""Build Multicomponent_Langmuir_Depletion.xlsx: the closed form in native Excel
+"""Build Multicomponent_Langmuir_Depletion.xlsx: the closed form as Excel-friendly
 formulas (no VBA, no Solver, no Goal Seek, no circular references).
 
 Each calculation sheet has:
@@ -181,7 +181,7 @@ def main():
     ws = wb.active
     ws.title = "ReadMe"
     lines = [
-        ("Multicomponent extended-Langmuir desorption: closed form in native Excel", BOLD),
+        ("Multicomponent extended-Langmuir desorption: closed form, Excel-friendly", BOLD),
         ("", None),
         ("For an extended-Langmuir coal depleting in sorption equilibrium, the remaining sorbed", None),
         ("volume of every component is a power of one number u (the remaining fraction of a", None),
