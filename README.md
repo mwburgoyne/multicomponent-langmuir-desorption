@@ -94,7 +94,7 @@ dv, frac = m.produced_between(400.0, 200.0)   # exact volumes and average compos
 | `tests/test_closed_form.py` | checks against direct ODE integration, Seidle's numbers and reference invariance (`pytest tests`) |
 | `excel/Multicomponent_Langmuir_Depletion.xlsx` | the closed form in an Excel-friendly workbook (plain formulas, no macros or Solver) |
 
-**Excel.** The workbook has a binary sheet (the Seidle example) and a four-component sheet. Edit the yellow cells. A depletion table is generated directly in $u$, so it needs no iteration at all. A "state at target pressure" block solves for $u$ with 12 rows of Newton iteration written as ordinary formulas: no Goal Seek, Solver, VBA or circular references. Adding a component means adding a column. `excel/build_workbook.py` regenerates the workbook. Its results match the Python module to machine precision.
+**Excel.** The workbook has a binary sheet (the Seidle example) and a four-component sheet, each with the inputs at the top (edit the yellow cells) and two tables. Table 1 is explicit in $u$: it steps $u$ down and calculates pressure directly, with no solve, in any Excel or LibreOffice. Table 2 is explicit in pressure: list the pressures you want and `=U_FROM_P(p, VL, pL, theta0, e)` returns $u$ at each, then composition, recovery and the exact gas produced between consecutive pressures follow. `U_FROM_P` is a named LAMBDA rather than VBA, so the workbook stays macro-free, but Table 2 needs Excel 365 or 2024. Adding a component means adding a column. `excel/build_workbook.py` regenerates the workbook. Its results match the Python module to machine precision.
 
 ## References
 
